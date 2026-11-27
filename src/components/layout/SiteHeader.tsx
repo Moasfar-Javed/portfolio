@@ -22,6 +22,7 @@ import {
   shouldSuppressPathSync,
   wait,
 } from "../../lib/deep-link";
+import { stripV1Base, withV1Base } from "../../lib/base-path";
 import { easing } from "../../lib/motion";
 import { Container } from "../ui/Container";
 
@@ -36,7 +37,7 @@ export function SiteHeader() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const initialPathRef = useRef(window.location.pathname);
+  const initialPathRef = useRef(stripV1Base(window.location.pathname));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -82,10 +83,11 @@ export function SiteHeader() {
     if (shouldSuppressPathSync()) return;
     // While a project detail or portfolio panel owns the URL, don't fight it.
     if (new URLSearchParams(window.location.search).has("work")) return;
-    const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+    const pathname =
+      stripV1Base(window.location.pathname).replace(/\/+$/, "") || "/";
     if (pathname === "/portfolio") return;
     const path = activeId === sectionIds[0] ? "/" : `/${activeId}`;
-    const next = `${path}${window.location.search}`;
+    const next = `${withV1Base(path)}${window.location.search}`;
     const current = `${window.location.pathname}${window.location.search}`;
     if (next !== current) window.history.replaceState(null, "", next);
   }, [activeId]);
@@ -108,7 +110,11 @@ export function SiteHeader() {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       const path = href === "#hero" ? "/" : `/${href.slice(1)}`;
-      window.history.replaceState(null, "", `${path}${window.location.search}`);
+      window.history.replaceState(
+        null,
+        "",
+        `${withV1Base(path)}${window.location.search}`,
+      );
       setOpen(false);
     },
     [lenisRef],

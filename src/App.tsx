@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import "lenis/dist/lenis.css";
 import { ThemeProvider } from "./context/ThemeProvider";
 import { LenisProvider } from "./context/LenisProvider";
 import { CustomCursor } from "./components/layout/CustomCursor";
@@ -25,8 +26,10 @@ import { FreelanceSection } from "./components/sections/FreelanceSection";
 import { TestimonialsSection } from "./components/sections/TestimonialsSection";
 import { ContactSection } from "./components/sections/ContactSection";
 
+/** The original portfolio, archived under `/v1`. The current site lives in `src/v2`. */
 export default function App() {
   useEffect(() => {
+    document.title = "Moasfar J. — Full-stack · Mobile (v1)";
     void initAnalytics().then(() => {
       trackPageView(`${window.location.pathname}${window.location.search}`);
     });

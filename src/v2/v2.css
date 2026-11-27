@@ -1,0 +1,361 @@
+/*
+ * Current site ("v2"): warm paper, Newsreader serif, Helvetica caps, one spot color (oxblood).
+ * Everything here is scoped to `html.v2` or `.v2-*` so the archived /v1 site is untouched.
+ */
+
+@theme {
+  --font-news: "Newsreader", "Iowan Old Style", "Times New Roman", serif;
+  --font-grotesk: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
+
+  --color-paper: #f3ecda;
+  --color-ink: #111110;
+  --color-ink-soft: #55524a;
+  --color-spot: #6e1423;
+  --color-hair: rgb(17 17 16 / 0.22);
+}
+
+html.v2 {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+html.v2 body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-news);
+  font-feature-settings: normal;
+  font-optical-sizing: auto;
+  transition: none;
+}
+
+html.v2 ::selection {
+  background: var(--color-spot);
+  color: #fff;
+}
+
+html.v2 :focus-visible {
+  outline: 2px solid var(--color-spot);
+  outline-offset: 3px;
+}
+
+html.v2 .v2-dark :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.v2 {
+    scroll-behavior: auto;
+  }
+}
+
+/* The header sticks from tablet up, so in-page jumps stop just below it. */
+@media (min-width: 48rem) {
+  html.v2 section[id] {
+    scroll-margin-top: 49px;
+  }
+}
+
+/*
+ * Hero load: a solid bar slams across an element from the left, then pulls away to the
+ * right. The content underneath cuts in at the halfway mark, while the bar covers it.
+ * The origin switch at 48–52% happens at full width, so it never shows.
+ */
+@keyframes v2-wipe-bar {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  48% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  52% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@keyframes v2-wipe-content {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/*
+ * Portrait: printed top to bottom in hard steps, like a flatbed scan, with a line riding
+ * the edge. Used with steps(n, start) for the same reason as `v2-cut` below. The line
+ * starts above the frame and ends below it, so the frame's overflow hides it both times.
+ */
+@keyframes v2-scan-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes v2-scan-line {
+  from {
+    top: -4px;
+  }
+  to {
+    top: calc(100% + 1px);
+  }
+}
+
+/* Highlight block under the italic line: swept in from the left and left in place. */
+@keyframes v2-mark {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Handwriting: each glyph's outline is traced (pathLength = 1), then its fill cuts in. */
+@keyframes v2-write {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes v2-ink {
+  from {
+    fill-opacity: 0;
+    stroke-opacity: 1;
+  }
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+}
+
+/* A rule drawing itself in from the left. */
+@keyframes v2-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/*
+ * Hidden, then on: no fade. Used with steps(1, start), which flips to visible the moment
+ * the delay ends. steps(1, end) would flip on the last frame instead, and Chrome can land
+ * a float-rounding hair short of it and leave the element hidden for good.
+ */
+@keyframes v2-cut {
+  from {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  /* Page gutter: tight, so type and full-bleed images sit hard against the edge. */
+  .v2-pad {
+    padding-inline: clamp(16px, 2.8vw, 40px);
+  }
+
+  /* Small Helvetica caps: nav, metadata, captions. */
+  .v2-label {
+    font-family: var(--font-grotesk);
+    font-size: 11px;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .v2-kicker {
+    font-family: var(--font-grotesk);
+    font-size: 11px;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-spot);
+  }
+
+  /* Display Helvetica caps: one half of every two-face headline. */
+  .v2-caps {
+    font-family: var(--font-grotesk);
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+
+  /* Calls to action are underlined text, never buttons. */
+  .v2-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .v2-link:hover {
+    color: var(--color-spot);
+    text-decoration: none;
+  }
+
+  .v2-dark .v2-link:hover {
+    color: #fff;
+  }
+
+  /* Drop cap on the first paragraph of long-form text. */
+  .v2-lede::first-letter {
+    float: left;
+    padding: 0.06em 0.08em 0 0;
+    font-family: var(--font-grotesk);
+    font-size: 4.5em;
+    font-weight: 700;
+    line-height: 0.8;
+    color: var(--color-spot);
+  }
+
+  .v2-plate {
+    display: block;
+    overflow: hidden;
+  }
+
+  .v2-plate img {
+    transition: transform 0.7s ease;
+  }
+
+  .v2-plate:hover img {
+    transform: scale(1.02);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v2-plate img {
+      transition: none;
+    }
+
+    .v2-plate:hover img {
+      transform: none;
+    }
+  }
+
+  /*
+   * Load-in motion for the hero. Each element takes its start time from `--d`.
+   * `--wipe` sets the bar color (ink by default), `--rule` a drawn line's color,
+   * and `--cut` when cut-in text appears.
+   */
+  .v2-wipe {
+    --v2-ease: cubic-bezier(0.77, 0, 0.18, 1);
+    position: relative;
+    display: inline-block;
+  }
+
+  .v2-wipe::after {
+    content: "";
+    position: absolute;
+    inset: -0.03em -0.06em -0.03em -0.02em;
+    background: var(--wipe, var(--color-ink));
+    transform: scaleX(0);
+    pointer-events: none;
+    animation: v2-wipe-bar 760ms var(--v2-ease) var(--d, 0ms) both;
+  }
+
+  .v2-wipe-in {
+    animation: v2-wipe-content 760ms linear var(--d, 0ms) both;
+  }
+
+  .v2-scan {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .v2-scan::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 3px;
+    background: var(--color-spot);
+    pointer-events: none;
+    animation: v2-scan-line var(--dur, 1000ms) steps(14, start) var(--d, 0ms) both;
+  }
+
+  .v2-scan-in {
+    animation: v2-scan-print var(--dur, 1000ms) steps(14, start) var(--d, 0ms) both;
+  }
+
+  /*
+   * The handwritten line (Hero.tsx): `--mark` starts the highlight sweep, `--ink` the
+   * first glyph, each next glyph `--ink-step` later. Resting styles are the final state,
+   * so with motion turned off the line simply shows highlighted.
+   */
+  .v2-mark {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: v2-mark 440ms cubic-bezier(0.77, 0, 0.18, 1) var(--mark, 0ms) both;
+  }
+
+  .v2-ink path {
+    --start: calc(var(--ink, 0ms) + var(--i, 0) * var(--ink-step, 90ms));
+    fill: var(--color-paper);
+    stroke: var(--color-paper);
+    stroke-width: 18;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-opacity: 0;
+    animation:
+      v2-write 560ms cubic-bezier(0.45, 0, 0.25, 1) var(--start) both,
+      v2-ink 1ms steps(1, start) calc(var(--start) + 560ms) both;
+  }
+
+  .v2-draw {
+    position: relative;
+  }
+
+  .v2-draw::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: var(--rule, var(--color-hair));
+    transform-origin: left;
+    animation: v2-draw 620ms cubic-bezier(0.77, 0, 0.18, 1) var(--d, 0ms) both;
+  }
+
+  .v2-cut {
+    animation: v2-cut 1ms steps(1, start) var(--cut, var(--d, 0ms)) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v2-wipe::after,
+    .v2-wipe-in,
+    .v2-scan::after,
+    .v2-scan-in,
+    .v2-mark,
+    .v2-ink path,
+    .v2-draw::before,
+    .v2-cut {
+      animation: none;
+    }
+  }
+
+  .v2-skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .v2-skip:focus {
+    left: 0;
+  }
+}

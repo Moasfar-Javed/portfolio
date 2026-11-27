@@ -1,6 +1,6 @@
 {
-  "name": "Moasfar J. — Full-stack · Mobile",
-  "short_name": "Moasfar J.",
+  "name": "Moasfar Javed — Full stack forward deployed engineer",
+  "short_name": "Moasfar Javed",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#030306",
-  "background_color": "#030306",
+  "theme_color": "#f3ecda",
+  "background_color": "#f3ecda",
   "display": "standalone"
 }

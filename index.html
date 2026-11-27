@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -10,24 +10,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Full-stack developer portfolio — mobile-first, Flutter, backends, and product craft."
+      content="Moasfar Javed is a full stack forward deployed engineer. Mobile apps, backends, web platforms and cloud infrastructure, shipped end to end."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Arimo:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      html.v2 {
+        background: #f3ecda;
+      }
+      html.dark {
+        background: #030306;
+      }
+    </style>
     <script>
       (function () {
+        var root = document.documentElement;
+        // The archived site under /v1 keeps its dark/light theme; the current site is light paper.
+        if (!/^\/v1(\/|$)/.test(location.pathname)) {
+          root.classList.add("v2");
+          return;
+        }
+        root.classList.add("dark");
         try {
           var k = "portfolio-theme";
           var t = localStorage.getItem(k);
-          document.documentElement.classList.toggle("dark", t !== "light");
+          root.classList.toggle("dark", t !== "light");
         } catch (e) {}
       })();
     </script>
-    <title>Moasfar J. — Full-stack · Mobile</title>
+    <title>Moasfar Javed — Full stack forward deployed engineer</title>
   </head>
   <body>
     <div id="root"></div>

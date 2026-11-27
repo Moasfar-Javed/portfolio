@@ -13,6 +13,7 @@ import {
   setSuppressPathSync,
   wait,
 } from "../../lib/deep-link";
+import { stripV1Base, withV1Base } from "../../lib/base-path";
 import { GLASS_CARD_HOVER } from "../../lib/interactive";
 import { easing, staggerContainer } from "../../lib/motion";
 import { Container } from "../ui/Container";
@@ -190,7 +191,7 @@ function ProjectHeroImage({
 }
 
 function isPortfolioPath(pathname: string) {
-  return pathname.replace(/\/+$/, "") === "/portfolio";
+  return stripV1Base(pathname).replace(/\/+$/, "") === "/portfolio";
 }
 
 export function ProjectsSection() {
@@ -276,7 +277,7 @@ export function ProjectsSection() {
     if (portfolioOpen && !selectedProject) return;
     trackEvent("portfolio_open");
     const url = new URL(window.location.href);
-    url.pathname = "/portfolio";
+    url.pathname = withV1Base("/portfolio");
     url.searchParams.delete("work");
     window.history.pushState({ portfolio: true }, "", url);
     didPushPortfolioRef.current = true;
@@ -290,7 +291,7 @@ export function ProjectsSection() {
       window.history.back();
     } else {
       const url = new URL(window.location.href);
-      url.pathname = "/projects";
+      url.pathname = withV1Base("/projects");
       url.searchParams.delete("work");
       window.history.replaceState(null, "", url);
       setPortfolioOpen(false);
@@ -303,7 +304,7 @@ export function ProjectsSection() {
       project_name: project.name,
     });
     const url = new URL(window.location.href);
-    url.pathname = "/projects";
+    url.pathname = withV1Base("/projects");
     url.searchParams.set("work", project.slug);
     window.history.pushState({ work: project.slug }, "", url);
     didPushProjectRef.current = true;
@@ -320,12 +321,12 @@ export function ProjectsSection() {
       // Opened via deep link (no prior entry) → drop back to section or portfolio.
       const url = new URL(window.location.href);
       if (portfolioOpen || didPushPortfolioRef.current) {
-        url.pathname = "/portfolio";
+        url.pathname = withV1Base("/portfolio");
         url.searchParams.delete("work");
         window.history.replaceState({ portfolio: true }, "", url);
         setSelectedProject(null);
       } else {
-        url.pathname = "/";
+        url.pathname = withV1Base("/");
         url.searchParams.delete("work");
         window.history.replaceState(null, "", url);
         setSelectedProject(null);
