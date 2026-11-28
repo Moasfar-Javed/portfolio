@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 
 /**
  * Id of the section currently crossing the reading line (45% down the viewport).
@@ -40,4 +40,35 @@ export function useSectionInView(ids: readonly string[], enabled = true) {
   }, [ids, enabled]);
 
   return enabled ? inView : null;
+}
+
+/**
+ * Becomes true the first time `ref`'s element is a third of the way into view, and stays
+ * true. Starts true when the visitor prefers reduced motion, so nothing waits to appear.
+ */
+export function useSeenOnce<T extends Element>(ref: RefObject<T | null>) {
+  const [seen, setSeen] = useState(
+    () =>
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const node = ref.current;
+    if (seen || !node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setSeen(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ref, seen]);
+
+  return seen;
 }

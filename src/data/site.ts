@@ -134,9 +134,9 @@ export const projects: Project[] = [
       "Restoration job management software transforming industry workflows and equipping field technicians with cutting-edge tech",
     description:
       "Developed and scaled high-impact features across mobile, backend, and web systems to drive the core Albi product ecosystem. Spearheaded the development push to successfully launch the mobile application shortly after joining the team.\n\nEngineered a suite of complex tools, including an interactive room sketching interface, a LiDAR-powered 3D room scanning module and check scanning and deposit workflow to streamline financial operations for users. Collaborated directly with Product and Customer Support teams to translate user feedback and pain points into technical improvements.\n\nArchitected and maintained scalable backend services while ensuring production stability through rigorous testing and documentation. Actively mentor other developers and new hires, providing technical guidance on best practices to accelerate their onboarding and professional growth.",
-    role: "Full-Stack Engineer",
+    role: "Full-Stack Engineer & Technical Lead",
     outcome:
-      "Helped accelerate mobile launch and built advanced features including floor plan sketching, LiDAR-powered 3D room scanning and check deposit workflows",
+      "Helped accelerate mobile launch and built advanced features including floor plan sketching, LiDAR-powered 3D room scanning, AI estimating experience and check deposit workflows",
     tags: [
       "Flutter",
       "Swift",

@@ -5,7 +5,6 @@ import { Intro } from "./sections/Intro";
 import { Numbers } from "./sections/Numbers";
 import { PullQuote } from "./sections/PullQuote";
 import { Record } from "./sections/Record";
-import { Tools } from "./sections/Tools";
 import { Work } from "./sections/Work";
 
 export function Home() {
@@ -17,7 +16,6 @@ export function Home() {
       <PullQuote />
       <Work />
       <Record />
-      <Tools />
       <Clients />
       <Contact />
     </>

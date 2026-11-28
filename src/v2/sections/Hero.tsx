@@ -3,7 +3,7 @@ import { hero } from "../content";
 import { Link } from "../Router";
 import { HandwrittenLine } from "./HandwrittenLine";
 
-/** Start times for the load-in sequence (v2.css: `.v2-wipe`, `.v2-scan`, `.v2-draw`, `.v2-cut`). */
+/** Start times for the load-in sequence (v2.css: `.v2-wipe`, `.v2-snap`, `.v2-draw`, `.v2-cut`). */
 const timing = {
   /** First headline word; each next word follows `wordStep` later. */
   word: 80,
@@ -20,10 +20,12 @@ const timing = {
   row: 1050,
   rowStep: 80,
   rowText: 260,
-  /** The photo waits for everything else to land, then scans in. */
-  portrait: 1650,
-  portraitDuration: 1000,
-  caption: 2700,
+  /**
+   * The photo is taken alongside the headline: viewfinder from the first word, shutter at
+   * +420ms, flash, and about 1.8s of developing. The caption cuts in once it has mostly come up.
+   */
+  portrait: 80,
+  caption: 1700,
 };
 
 /** CSS custom properties for one animated element. */
@@ -115,15 +117,16 @@ export function Hero() {
         {portrait ? (
           <figure className="min-w-0">
             <div
-              className="v2-scan flex aspect-[7/8] w-44 max-w-full items-end justify-center bg-ink/7 md:w-80"
-              style={motion({ d: timing.portrait, dur: timing.portraitDuration })}
+              className="v2-snap flex aspect-[7/8] w-44 max-w-full items-end justify-center bg-ink/7 md:w-80"
+              style={motion({ d: timing.portrait })}
             >
+              <span aria-hidden className="v2-finder" />
               <img
                 src={portrait.src}
                 alt={portrait.alt}
                 width={517}
                 height={568}
-                className="v2-scan-in block h-auto w-[94%] mix-blend-multiply contrast-[1.05] grayscale"
+                className="v2-snap-in block h-auto w-[94%] mix-blend-multiply contrast-[1.05] grayscale"
               />
             </div>
             <figcaption

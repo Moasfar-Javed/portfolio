@@ -1,12 +1,10 @@
 import {
-  about,
   contact,
   experience,
   freelance,
   metrics,
   moreProjects,
   projects,
-  skillGroups,
   testimonials,
   type Project,
 } from "../data/site";
@@ -19,9 +17,9 @@ import {
 
 export const identity = {
   name: "Moasfar Javed",
-  role: "Full stack forward deployed engineer",
+  role: "Full stack engineer",
   since: 2023,
-  title: "Moasfar Javed — Full stack forward deployed engineer",
+  title: "Moasfar Javed — Full stack engineer",
 };
 
 /** One line of status, shown in the hero. */
@@ -30,7 +28,6 @@ export const availability = "Open to senior roles and freelance";
 export const sections = [
   { id: "work", label: "Work" },
   { id: "record", label: "Record" },
-  { id: "tools", label: "Tools" },
   { id: "clients", label: "For hire" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -52,8 +49,9 @@ export const legacySectionAliases: Record<string, string> = {
   work: "work",
   journey: "record",
   record: "record",
-  stack: "tools",
-  tools: "tools",
+  // The tools section is gone; old links land on the record.
+  stack: "record",
+  tools: "record",
   freelance: "clients",
   testimonials: "clients",
   clients: "clients",
@@ -84,16 +82,63 @@ export const hero: {
   },
 };
 
+/**
+ * How a piece of the intro statement is set: heavy caps, italic serif, the oxblood
+ * highlight, or plain serif.
+ */
+export type StatementTone = "caps" | "italic" | "mark" | "plain";
+
 export const intro = {
   kicker: "Introduction",
-  headlineCaps: "Full-stack execution,",
-  headlineItalic: "strong product mindset.",
-  paragraphs: [
-    "I’m a full stack forward deployed engineer. I build systems that bring value to the business and the user, staying equally comfortable in mobile apps, backend services, web platforms and cloud infrastructure.",
+  /** The opening paragraph, set as one large statement. Read in order, it is plain text. */
+  statement: [
+    { tone: "caps", text: "I’m a" },
+    { tone: "mark", text: "full stack engineer." },
+    { tone: "plain", text: "I build systems that bring value to" },
+    { tone: "caps", text: "the business" },
+    { tone: "italic", text: "and" },
+    { tone: "caps", text: "the user," },
+    {
+      tone: "plain",
+      text: "equally at home in mobile apps, backend services, web platforms and cloud infrastructure.",
+    },
+  ] as { tone: StatementTone; text: string }[],
+  /** The rest of the introduction, set small as numbered notes under the statement. */
+  notes: [
     "I partner with teams and clients to ship software end to end and take ownership of the process: from interaction design and app architecture to APIs, data models and production operations.",
     "My experience spans startup products, freelance client builds and large cross-functional teams. I’ve shipped consumer apps, real-time systems, admin platforms, 3D scanning workflows, fintech features and cloud-backed solutions.",
   ],
-  specialities: about.highlights,
+  /** Three running banners under the notes: what I build, how I work, what I care about. */
+  banners: [
+    [
+      "Mobile apps",
+      "Web apps",
+      "APIs",
+      "Services",
+      "Cloud infra",
+      "Real-time systems",
+      "Admin platforms",
+      "AI features",
+    ],
+    [
+      "Agile + async teams",
+      "Team leadership",
+      "Code reviews",
+      "Mentorship",
+      "Consultation",
+      "End-to-end ownership",
+    ],
+    [
+      "Product thinking",
+      "Design systems",
+      "Testing",
+      "CI/CD",
+      "Performance",
+      "Accessibility",
+      "Observability",
+      "Security",
+    ],
+  ],
 };
 
 export { metrics };
@@ -101,6 +146,8 @@ export { metrics };
 /** An excerpt of the second testimonial, set large between the intro and the work. */
 export const pullQuote = {
   text: "He played an essential role on my team and was a big part of getting the product to where it is today.",
+  /** Words in `text` set in heavy caps for emphasis. */
+  emphasis: "essential role",
   name: testimonials[1]?.name ?? "",
   role: testimonials[1]?.role ?? "",
 };
@@ -129,33 +176,58 @@ export function sentence(text: string) {
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
+const monthNames = [
+  "jan",
+  "feb",
+  "mar",
+  "apr",
+  "may",
+  "jun",
+  "jul",
+  "aug",
+  "sep",
+  "oct",
+  "nov",
+  "dec",
+];
+
+/**
+ * First day of the earliest role in the experience list ("Jul 2023 — Sep 2023" gives
+ * 1 July 2023). Falls back to 1 January of `identity.since` if no period parses.
+ */
+export const careerStart: Date = (() => {
+  let earliest: Date | null = null;
+  for (const item of experience) {
+    const match = /^([A-Za-z]{3})\w*\s+(\d{4})/.exec(item.period);
+    if (!match) continue;
+    const month = monthNames.indexOf(match[1]!.toLowerCase());
+    if (month < 0) continue;
+    const date = new Date(Number(match[2]), month, 1);
+    if (!earliest || date < earliest) earliest = date;
+  }
+  return earliest ?? new Date(identity.since, 0, 1);
+})();
+
 export const record = experience.map((item) => ({
   ...item,
   period: item.period || "Ongoing",
   description: sentence(item.description),
 }));
 
-const toolTitles: Record<string, string> = {
-  "Data & infra": "Data & infrastructure",
-  "Tools & delivery": "Delivery",
-};
-
-const toolItems: Record<string, string> = {
-  "Fire/Supa base": "Firebase, Supabase",
-  "AI Code Gen": "AI code generation",
-};
-
-export const tools = skillGroups.map((group) => ({
-  title: toolTitles[group.title] ?? group.title,
-  items: group.items.map((item) => toolItems[item] ?? item),
-}));
-
 export const clients = {
   quote: testimonials[0] ?? null,
   title: freelance.title,
   body: "I’ve partnered with founders, agencies and product leads. Expect crisp communication, proactive ownership and code you can hand off without regret.",
-  bullets: freelance.bullets,
+  // Not just mobile: the shared data file (also read by /v1) predates the full stack framing.
+  bullets: freelance.bullets.map((bullet) =>
+    bullet.startsWith("Mobile, backend")
+      ? "Web, mobile, backend and admin development"
+      : bullet,
+  ),
   cta: freelance.cta,
+  email: contact.email,
+  success:
+    metrics.find((metric) => /success/i.test(metric.label))?.value ?? "100%",
 };
 
 export const correspondence = {

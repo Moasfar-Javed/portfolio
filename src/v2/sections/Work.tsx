@@ -1,66 +1,60 @@
+import { useState } from "react";
 import type { Project } from "../../data/site";
 import {
   allProjects,
   archiveProjects,
   featuredProjects,
-  identity,
   projectNumber,
   projectPath,
   sentence,
 } from "../content";
 import { Link } from "../Router";
 
+/** A project image, with the border that draws around it on hover (`.v2-frame`). */
 function Shot({ project, eager = false }: { project: Project; eager?: boolean }) {
   return (
-    <img
+    <span className="v2-frame block">
+      <img
       src={project.heroImage.src}
       alt={project.heroImage.description}
       width={2400}
       height={1028}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      className="block aspect-[2400/1028] w-full bg-ink/7 object-cover"
-    />
+        className="block aspect-[2400/1028] w-full bg-ink/7 object-cover"
+      />
+    </span>
   );
 }
 
-/** The cover story: full-bleed image, then kicker / name / dek / body in three decks. */
+/** The cover story: image on the left inside the page margins, the decks beside it. */
 function LeadFeature({ project }: { project: Project }) {
   return (
-    <article>
+    <article className="v2-pad grid items-start gap-x-[clamp(24px,3.4vw,56px)] gap-y-6 pb-[clamp(40px,4.5vw,64px)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <Link
         to={projectPath(project.slug)}
         aria-label={`${project.name} case study`}
         className="v2-plate"
       >
-        <Shot project={project} />
+        <Shot project={project} eager />
       </Link>
-      <div className="v2-pad flex flex-wrap gap-x-14 gap-y-6 pt-[18px] pb-[clamp(40px,4.5vw,64px)]">
-        <div className="min-w-0 flex-[1_1_240px]">
-          <p className="v2-kicker">
-            Feature {projectNumber(project.slug)} — {project.role}
-          </p>
-          <h3 className="v2-caps mt-2.5 -ml-[.03em] text-[length:clamp(56px,6.7vw,96px)] leading-[.88]">
-            <Link to={projectPath(project.slug)} className="hover:text-spot">
-              {project.name}
-            </Link>
-          </h3>
-        </div>
-        <p className="max-w-[520px] min-w-0 flex-[2_1_320px] text-[length:clamp(21px,1.8vw,26px)] leading-tight font-light text-pretty italic">
+      <div className="min-w-0">
+        <p className="v2-kicker">
+          Feature {projectNumber(project.slug)} — {project.role}
+        </p>
+        <h3 className="v2-caps mt-2.5 -ml-[.03em] text-[length:clamp(56px,6.7vw,96px)] leading-[.88]">
+          <Link to={projectPath(project.slug)} className="hover:text-spot">
+            {project.name}
+          </Link>
+        </h3>
+        <p className="mt-4 text-[length:clamp(21px,1.8vw,26px)] leading-tight font-light text-pretty italic">
           {sentence(project.summary)}
         </p>
-        <div className="max-w-[460px] min-w-0 flex-[2_1_340px]">
-          <p className="text-pretty">{sentence(project.outcome)}</p>
-          <p className="v2-label mt-4 leading-[1.6] text-ink-soft">
-            {project.tags.join(", ")}
-          </p>
-          <Link
-            to={projectPath(project.slug)}
-            className="v2-label v2-link inline-block py-3.5"
-          >
-            Read the full story
-          </Link>
-        </div>
+        <p className="mt-4 text-pretty">{sentence(project.outcome)}</p>
+        <p className="v2-label mt-4 leading-[1.6] text-ink-soft">{project.tags.join(", ")}</p>
+        <Link to={projectPath(project.slug)} className="v2-label v2-link inline-block py-3.5">
+          Read the full story
+        </Link>
       </div>
     </article>
   );
@@ -105,22 +99,23 @@ function FeatureCell({ project, large }: { project: Project; large: boolean }) {
 }
 
 export function Work() {
+  const [showMore, setShowMore] = useState(false);
   const [lead, ...rest] = featuredProjects;
   const twoUp = rest.slice(0, 2);
-  const threeUp = rest.slice(2);
+  // Everything after the first three sits behind the "See more" bar.
+  const moreProjects = [...rest.slice(2), ...archiveProjects];
 
   return (
     <section id="work" data-analytics-section="work">
       <div className="v2-pad">
         <div className="v2-label flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-ink pt-[18px]">
-          <span className="text-spot">Features</span>
+          <span className="text-spot">Projects</span>
           <span className="text-ink-soft">
-            {String(allProjects.length).padStart(2, "0")} projects, {identity.since}—
-            {new Date().getFullYear()}
+            {String(allProjects.length).padStart(2, "0")} projects
           </span>
         </div>
         <h2 className="mt-3.5 mb-[clamp(20px,2.2vw,32px)] -ml-[.03em] text-[length:clamp(48px,10.4vw,150px)] leading-[.92] font-normal">
-          <span className="v2-caps">Selected</span>{" "}
+          <span className="v2-caps">Featured</span>{" "}
           <em className="text-[1.12em] tracking-[-.035em]">work.</em>
         </h2>
       </div>
@@ -135,32 +130,63 @@ export function Work() {
         </div>
       ) : null}
 
-      {threeUp.length > 0 ? (
-        <div className="grid gap-px border-y border-ink bg-ink md:grid-cols-3">
-          {threeUp.map((project) => (
-            <FeatureCell key={project.slug} project={project} large={false} />
-          ))}
-        </div>
-      ) : null}
 
-      <div className="v2-pad pt-7 pb-[clamp(48px,6.1vw,88px)]">
-        <p className="v2-kicker mb-5">Also in the archive</p>
-        <div className="grid gap-x-10 gap-y-8 md:grid-cols-3">
-          {archiveProjects.map((project) => (
-            <article key={project.slug}>
-              <h3 className="v2-caps -ml-[.02em] text-2xl leading-none tracking-[-.045em]">
-                <Link to={projectPath(project.slug)} className="hover:text-spot">
-                  {project.name}
-                </Link>
-              </h3>
-              <p className="v2-label mt-1.5 text-ink-soft">
-                {projectNumber(project.slug)} — {project.role}
-              </p>
-              <p className="mt-2.5 text-base text-pretty">{sentence(project.summary)}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+      {moreProjects.length > 0 ? (
+        <>
+          {/*
+            Opens by animating the row's height (grid rows 0fr → 1fr) so the projects slide
+            into view, and the cards rise in one after another. Closed, it is `inert`, so its
+            links are skipped by keyboard and screen readers.
+          */}
+          <div
+            id="more-work"
+            inert={!showMore}
+            className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.77,0,0.18,1)] motion-reduce:transition-none ${
+              showMore ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+            }`}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div className="grid gap-px border-y border-ink bg-ink md:grid-cols-3">
+                {moreProjects.map((project, index) => (
+                  <div
+                    key={project.slug}
+                    className={`grid transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none ${
+                      showMore ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                    }`}
+                    style={{ transitionDelay: showMore ? `${150 + index * 70}ms` : "0ms" }}
+                  >
+                    <FeatureCell project={project} large={false} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-expanded={showMore}
+            aria-controls="more-work"
+            onClick={() => setShowMore((open) => !open)}
+            className="group v2-pad flex w-full items-center justify-between gap-6 border-b-2 border-ink bg-ink py-[clamp(16px,2vw,28px)] text-left text-paper hover:bg-spot"
+          >
+            <span className="v2-caps text-[length:clamp(28px,4vw,56px)] leading-none tracking-[-0.05em]">
+              {showMore ? "Show less" : "See more"}
+            </span>
+            {/* Drawn plus, centred in a square so it spins in place; its upright folds away to a minus when open. */}
+            <span
+              aria-hidden
+              className="relative size-[clamp(28px,3.4vw,48px)] shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.77,0,0.18,1)] group-hover:rotate-90 motion-reduce:transition-none"
+            >
+              <span className="absolute inset-x-0 top-1/2 h-[18%] -translate-y-1/2 bg-current" />
+              <span
+                className={`absolute inset-y-0 left-1/2 w-[18%] -translate-x-1/2 bg-current transition-transform duration-300 ease-[cubic-bezier(0.77,0,0.18,1)] motion-reduce:transition-none ${
+                  showMore ? "scale-y-0" : "scale-y-100"
+                }`}
+              />
+            </span>
+          </button>
+        </>
+      ) : null}
+      <div className="pb-[clamp(48px,6.1vw,88px)]" />
     </section>
   );
 }
