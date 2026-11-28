@@ -2,6 +2,8 @@
 @import "./v2/v2.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* The current site's night theme (src/v2/theme.ts). */
+@custom-variant night (&:where(.v2-night, .v2-night *));
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;

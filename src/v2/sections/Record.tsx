@@ -174,8 +174,8 @@ export function Record() {
 
                   {/*
                     The title sits on the bar and runs off it where the bar is short. Set in
-                    paper with a difference blend, it reads cream on the black bar and black
-                    on the cream page, flipping exactly at the bar's edge.
+                    the lighter color with a difference blend, it reads light on the bar and
+                    dark on the page, flipping exactly at the bar's edge (in either theme).
                   */}
                   <h3
                     className={`mt-2 text-[length:clamp(20px,2.2vw,32px)] leading-tight font-normal md:absolute md:inset-y-0 md:mt-0 md:flex md:items-center md:px-3 md:whitespace-nowrap ${
@@ -185,7 +185,9 @@ export function Record() {
                           ? `md:right-[var(--rest)] ${current ? "md:mr-[clamp(8px,0.9vw,14px)]" : ""}`
                           : "md:left-[var(--start)]"
                     } ${
-                      throughout ? "" : "md:text-paper md:mix-blend-difference"
+                      throughout
+                        ? ""
+                        : "md:text-paper md:mix-blend-difference md:night:text-ink"
                     }`}
                   >
                     {/* On the hatched freelance bar the label is a black band the full

@@ -22,6 +22,9 @@
       html.v2 {
         background: #f3ecda;
       }
+      html.v2.v2-night {
+        background: #1a1814;
+      }
       html.dark {
         background: #030306;
       }
@@ -32,6 +35,15 @@
         // The archived site under /v1 keeps its dark/light theme; the current site is light paper.
         if (!/^\/v1(\/|$)/.test(location.pathname)) {
           root.classList.add("v2");
+          // Light, dark or system (no key). Keep in step with src/v2/theme.ts.
+          try {
+            var pref = localStorage.getItem("v2-theme");
+            var night =
+              pref === "dark" ||
+              (pref !== "light" &&
+                matchMedia("(prefers-color-scheme: dark)").matches);
+            if (night) root.classList.add("v2-night");
+          } catch (e) {}
           return;
         }
         root.classList.add("dark");

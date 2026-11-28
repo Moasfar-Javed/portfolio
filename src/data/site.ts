@@ -612,7 +612,7 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     period: "Sep 2025 — Present",
-    title: "Full Stack Mobile Engineer",
+    title: "Full Stack Engineer & Team Lead",
     org: "Albiware LLC",
     kind: "full-time",
     description:

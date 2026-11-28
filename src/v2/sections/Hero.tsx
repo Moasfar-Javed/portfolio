@@ -69,7 +69,10 @@ export function Hero() {
         <span className="-ml-[.02em] block text-[length:clamp(60px,13vw,188px)] leading-[.9] font-normal tracking-[-.035em] text-spot italic">
           <HandwrittenLine
             text={hero.headlineItalic}
-            revealStyle={motion({ d: timing.italic, wipe: "var(--color-spot)" })}
+            revealStyle={motion({
+              d: timing.italic,
+              wipe: "var(--color-spot)",
+            })}
             inkStyle={motion({
               mark: timing.italic,
               ink: timing.italic + timing.inkDelay,
@@ -93,9 +96,14 @@ export function Hero() {
               <div
                 key={fact.label}
                 className="v2-draw flex gap-4 py-3"
-                style={rowMotion(index, index === 0 ? "var(--color-ink)" : undefined)}
+                style={rowMotion(
+                  index,
+                  index === 0 ? "var(--color-ink)" : undefined,
+                )}
               >
-                <dt className="v2-cut w-24 shrink-0 text-ink-soft">{fact.label}</dt>
+                <dt className="v2-cut w-24 shrink-0 text-ink-soft">
+                  {fact.label}
+                </dt>
                 <dd className="v2-cut">{fact.value}</dd>
               </div>
             ))}
@@ -126,7 +134,7 @@ export function Hero() {
                 alt={portrait.alt}
                 width={517}
                 height={568}
-                className="v2-snap-in block h-auto w-[94%] mix-blend-multiply contrast-[1.05] grayscale"
+                className="v2-snap-in block h-auto w-[94%] mix-blend-multiply contrast-[1.05] grayscale night:mix-blend-normal"
               />
             </div>
             <figcaption

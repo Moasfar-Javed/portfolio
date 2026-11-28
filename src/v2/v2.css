@@ -19,6 +19,28 @@ html.v2 {
   scroll-behavior: smooth;
 }
 
+/*
+ * Night edition: the same paper and ink, swapped. `v2-night` is set on <html> by
+ * index.html before first paint and by `useTheme` (theme.ts) after.
+ */
+html.v2.v2-night {
+  color-scheme: dark;
+  --color-paper: #1a1814;
+  --color-ink: #ece4d1;
+  --color-ink-soft: #a39d8f;
+  --color-spot: #d96677;
+  --color-hair: rgb(236 228 209 / 0.2);
+}
+
+/* Dark bands keep their day colors at night, on a deeper black so they still read as a band. */
+html.v2.v2-night .v2-dark {
+  --color-paper: #f3ecda;
+  --color-ink: #0b0a09;
+  --color-ink-soft: #55524a;
+  --color-spot: #6e1423;
+  --color-hair: rgb(17 17 16 / 0.22);
+}
+
 html.v2 body {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -31,6 +53,10 @@ html.v2 body {
 html.v2 ::selection {
   background: var(--color-spot);
   color: #fff;
+}
+
+html.v2.v2-night ::selection {
+  color: var(--color-paper);
 }
 
 html.v2 :focus-visible {
