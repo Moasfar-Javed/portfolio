@@ -159,7 +159,9 @@ export function ClientsTicket() {
             rel="noreferrer"
             className="v2-label flex justify-between bg-ink px-3 py-2.5 text-paper transition-colors hover:bg-spot"
           >
-            Book on Upwork <span aria-hidden>↗</span>
+            Book on Upwork{" "}
+            {/* U+FE0E keeps the arrow as text: iOS otherwise draws ↗ as an emoji. */}
+            <span aria-hidden>{"\u2197\uFE0E"}</span>
           </a>
           <a
             href={`mailto:${clients.email}`}
