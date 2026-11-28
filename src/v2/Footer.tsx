@@ -3,8 +3,9 @@ import { identity } from "./content";
 
 export function Footer() {
   return (
+    // The office cat (Cat.tsx) sits in the bottom-right corner; the row stops short of it.
     <footer className="v2-pad">
-      <div className="v2-label flex flex-wrap justify-between gap-x-6 gap-y-1 border-t-[3px] border-double border-ink pt-4 pb-[22px] text-ink-soft">
+      <div className="v2-label flex flex-wrap justify-between gap-x-6 gap-y-1 border-t-[3px] border-double border-ink pt-4 pb-[22px] text-ink-soft pr-[clamp(64px,5vw,80px)]">
         <span>
           © {new Date().getFullYear()} {identity.name}
         </span>

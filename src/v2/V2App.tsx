@@ -7,6 +7,7 @@ import {
   trackSectionView,
 } from "../lib/analytics";
 import { CaseStudy } from "./CaseStudy";
+import { Cat } from "./Cat";
 import { findProject, identity } from "./content";
 import { Footer } from "./Footer";
 import { Home } from "./Home";
@@ -48,7 +49,9 @@ function Shell() {
   // First time each home section crosses the middle of the viewport.
   useEffect(() => {
     if (pageKey !== "home") return;
-    const nodes = document.querySelectorAll<HTMLElement>("[data-analytics-section]");
+    const nodes = document.querySelectorAll<HTMLElement>(
+      "[data-analytics-section]",
+    );
     if (!nodes.length) return;
     const seen = new Set<string>();
     const observer = new IntersectionObserver(
@@ -77,9 +80,14 @@ function Shell() {
       </a>
       <Masthead />
       <main id="main">
-        {project ? <CaseStudy key={project.slug} project={project} /> : <Home />}
+        {project ? (
+          <CaseStudy key={project.slug} project={project} />
+        ) : (
+          <Home />
+        )}
       </main>
       <Footer />
+      <Cat />
     </div>
   );
 }

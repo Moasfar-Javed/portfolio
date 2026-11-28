@@ -695,6 +695,159 @@ html.v2 .v2-dark :focus-visible {
     }
   }
 
+  /* The office cat (Cat.tsx). */
+  .v2-cat {
+    pointer-events: none;
+    /* Always a black cat, in either theme and over any section. */
+    --color-ink: #111110;
+    --color-ink-soft: #55524a;
+    --color-paper: #f3ecda;
+    --color-spot: #6e1423;
+  }
+  /* A cream sticker outline, so it stands out on black bands and in the night theme. */
+  .v2-cat svg {
+    filter: drop-shadow(1.5px 0 0 var(--color-paper))
+      drop-shadow(-1.5px 0 0 var(--color-paper))
+      drop-shadow(0 1.5px 0 var(--color-paper))
+      drop-shadow(0 -1.5px 0 var(--color-paper));
+  }
+  .v2-cat > * {
+    pointer-events: auto;
+  }
+  @media print {
+    .v2-cat {
+      display: none;
+    }
+  }
+  /* Off to the right, out of sight, until the hero is scrolled past (Cat.tsx). */
+  .v2-cat {
+    transition:
+      translate 1100ms cubic-bezier(0.45, 0, 0.55, 1),
+      visibility 0s;
+  }
+  .v2-cat[data-present="false"] {
+    translate: calc(100% + 40px) 0;
+    visibility: hidden;
+    transition:
+      translate 1100ms cubic-bezier(0.45, 0, 0.55, 1),
+      visibility 0s 1100ms;
+  }
+  /* Walk cycle while it's moving: a bob, paws stepping in turn, tail up. */
+  .v2-cat[data-walking="true"] .v2-cat-body {
+    animation: v2-cat-step 260ms ease-in-out infinite alternate;
+  }
+  .v2-cat[data-walking="true"] .v2-cat-paw-l {
+    animation: v2-cat-paw 260ms ease-in-out infinite alternate;
+  }
+  .v2-cat[data-walking="true"] .v2-cat-paw-r {
+    animation: v2-cat-paw 260ms ease-in-out -260ms infinite alternate;
+  }
+  .v2-cat[data-walking="true"] .v2-cat-tail {
+    animation-duration: 520ms;
+  }
+  /* Back to top, by air (Cat.tsx): cape on, fist up, crouch, then gone off the top. */
+  .v2-cat .v2-cat-cape,
+  .v2-cat .v2-cat-fist {
+    display: none;
+  }
+  .v2-cat[data-flight="up"] .v2-cat-cape,
+  .v2-cat[data-flight="up"] .v2-cat-fist {
+    display: inline;
+  }
+  .v2-cat[data-flight="up"] .v2-cat-tail,
+  .v2-cat[data-flight="up"] .v2-cat-paw-r {
+    display: none;
+  }
+  .v2-cat[data-flight="up"] {
+    visibility: visible;
+    animation: v2-cat-fly 1200ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  }
+  .v2-cat[data-flight="up"] .v2-cat-body {
+    animation: v2-cat-fly-pose 1200ms ease-out forwards;
+  }
+  .v2-cat[data-flight="up"] .v2-cat-cape {
+    transform-origin: 50% 0%;
+    animation: v2-cat-cape 110ms linear infinite alternate;
+  }
+  /* Flown away: off to the side, hidden, until it walks back in. */
+  .v2-cat[data-flight="gone"] {
+    translate: calc(100% + 40px) 0;
+    visibility: hidden;
+    transition: none;
+  }
+  .v2-cat svg * {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .v2-cat .v2-cat-tail {
+    transform-origin: 0% 100%;
+    animation: v2-cat-swish 2.6s ease-in-out infinite;
+  }
+  .v2-cat .v2-cat-pupil {
+    transition: scale 160ms ease-out;
+  }
+  .v2-cat[data-mood="alert"] .v2-cat-pupil {
+    scale: 1.35 1.15;
+  }
+  .v2-cat[data-mood="startled"] .v2-cat-pupil {
+    scale: 0.55;
+  }
+  .v2-cat .v2-cat-ear-l,
+  .v2-cat .v2-cat-ear-r {
+    transition: rotate 160ms ease-out;
+  }
+  .v2-cat .v2-cat-ear-l {
+    transform-origin: 0% 100%;
+  }
+  .v2-cat .v2-cat-ear-r {
+    transform-origin: 100% 100%;
+  }
+  /* Ear twitch on hover, for mice only: on touch, :hover sticks after a tap. */
+  @media (hover: hover) {
+    .v2-cat-body:hover .v2-cat-ear-l {
+      animation: v2-cat-twitch-l 420ms ease-out;
+    }
+    .v2-cat-body:hover .v2-cat-ear-r {
+      animation: v2-cat-twitch-r 420ms ease-out 120ms;
+    }
+  }
+  .v2-cat[data-mood="startled"] .v2-cat-body {
+    animation: v2-cat-startle 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .v2-cat[data-mood="startled"] .v2-cat-tail {
+    animation: none;
+    scale: 1.25 1;
+  }
+  .v2-cat[data-mood="sleep"] .v2-cat-head {
+    translate: 0 3px;
+    transition: translate 600ms ease-in-out;
+  }
+  .v2-cat[data-mood="sleep"] .v2-cat-tail {
+    animation-duration: 7s;
+  }
+  .v2-cat[data-mood="purr"] .v2-cat-body {
+    animation: v2-cat-purr 90ms linear infinite alternate;
+  }
+  .v2-cat-zzz {
+    animation: v2-cat-zzz 2.4s ease-in-out infinite;
+  }
+  .v2-cat-body:focus-visible {
+    outline-offset: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v2-cat *,
+    .v2-cat-body,
+    .v2-cat-body:hover *,
+    .v2-cat[data-mood] .v2-cat-body {
+      animation: none !important;
+      transition: none !important;
+    }
+    .v2-cat,
+    .v2-cat[data-present="false"] {
+      transition: none;
+    }
+  }
+
   .v2-skip {
     position: absolute;
     left: -9999px;
@@ -707,5 +860,119 @@ html.v2 .v2-dark :focus-visible {
 
   .v2-skip:focus {
     left: 0;
+  }
+}
+
+@keyframes v2-cat-swish {
+  0%,
+  100% {
+    rotate: -8deg;
+  }
+  50% {
+    rotate: 10deg;
+  }
+}
+
+@keyframes v2-cat-twitch-l {
+  30% {
+    rotate: -18deg;
+  }
+  60% {
+    rotate: 6deg;
+  }
+}
+
+@keyframes v2-cat-twitch-r {
+  30% {
+    rotate: 18deg;
+  }
+  60% {
+    rotate: -6deg;
+  }
+}
+
+
+@keyframes v2-cat-startle {
+  40% {
+    translate: 0 -14px;
+    scale: 0.92 1.1;
+  }
+}
+
+@keyframes v2-cat-purr {
+  to {
+    translate: 0.6px 0;
+  }
+}
+
+@keyframes v2-cat-zzz {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  50% {
+    translate: -4px -6px;
+    opacity: 0.6;
+  }
+}
+
+@keyframes v2-cat-step {
+  from {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+  to {
+    translate: 0 -3px;
+    rotate: 2deg;
+  }
+}
+
+@keyframes v2-cat-paw {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes v2-cat-fly {
+  0% {
+    translate: 0 0;
+  }
+  18% {
+    translate: 0 6px;
+  }
+  100% {
+    translate: -30px -125vh;
+  }
+}
+
+@keyframes v2-cat-fly-pose {
+  0% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  18% {
+    scale: 1.12 0.84;
+    rotate: 0deg;
+  }
+  32% {
+    scale: 0.9 1.12;
+    rotate: -6deg;
+  }
+  100% {
+    scale: 0.9 1.12;
+    rotate: -6deg;
+  }
+}
+
+@keyframes v2-cat-cape {
+  from {
+    transform: skewX(-6deg);
+  }
+  to {
+    transform: skewX(6deg) scale(1.06, 1.08);
   }
 }
