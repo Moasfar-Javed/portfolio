@@ -539,12 +539,16 @@ html.v2 .v2-dark :focus-visible {
     animation: v2-finder 540ms linear var(--d, 0ms);
   }
 
-  /* The photo: hidden until the shutter is shut, then develops. */
+  /*
+   * The photo: hidden until the shutter is shut, then develops. The develop fill is
+   * backwards, not both: holding its filter after the end (blur included, even at 0) makes
+   * iOS Safari redraw the photo at low resolution, so it went soft once developed.
+   */
   .v2-snap-in {
     animation:
       v2-cut 1ms steps(1, start) calc(var(--shutter) + 110ms) both,
       v2-develop 1800ms cubic-bezier(0.2, 0.6, 0.3, 1)
-        calc(var(--shutter) + 120ms) both;
+        calc(var(--shutter) + 120ms) backwards;
   }
 
   /*
